@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindGuard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; width: 320px; background: #0f172a; color: #f1f5f9; }
+
+    .header { background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 16px; display: flex; align-items: center; gap: 10px; }
+    .header h1 { font-size: 18px; font-weight: 700; }
+    .header .shield { font-size: 24px; }
+
+    .content { padding: 16px; }
+
+    /* Login form */
+    #login-view input { width: 100%; padding: 10px 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f1f5f9; font-size: 14px; }
+    #login-view input:focus { outline: none; border-color: #6366f1; }
+    #login-view button { width: 100%; padding: 10px; border-radius: 8px; border: none; background: #6366f1; color: white; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    #login-view button:hover { background: #4f46e5; }
+
+    /* Status view */
+    .score-badge { text-align: center; padding: 20px; background: #1e293b; border-radius: 12px; margin-bottom: 12px; }
+    .score-badge .score { font-size: 42px; font-weight: 800; color: #6366f1; }
+    .score-badge .label { color: #94a3b8; font-size: 13px; margin-top: 4px; }
+
+    .last-analysis { background: #1e293b; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .last-analysis .cat { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    .cat-educational { background: #064e3b; color: #34d399; }
+    .cat-entertainment { background: #78350f; color: #fbbf24; }
+    .cat-toxic { background: #7f1d1d; color: #f87171; }
+    .analysis-reason { color: #94a3b8; font-size: 12px; line-height: 1.5; }
+    .delta { font-size: 13px; font-weight: 700; margin-top: 8px; }
+    .delta.pos { color: #34d399; }
+    .delta.neg { color: #f87171; }
+
+    .actions { display: flex; gap: 8px; }
+    .actions a, .actions button { flex: 1; text-align: center; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; border: none; }
+    .btn-dashboard { background: #1e293b; color: #a5b4fc; border: 1px solid #334155 !important; }
+    .btn-logout { background: #1e293b; color: #f87171; border: 1px solid #334155 !important; }
+    .btn-logout:hover { background: #7f1d1d; }
+
+    #error-msg { color: #f87171; font-size: 12px; margin-top: 6px; min-height: 18px; }
+
+    .not-analyzed { color: #475569; text-align: center; padding: 20px 0; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="shield">🛡️</span>
+    <h1>MindGuard</h1>
+  </div>
+
+  <div class="content">
+    <!-- LOGIN VIEW -->
+    <div id="login-view">
+      <p style="color:#94a3b8;font-size:13px;margin-bottom:12px;">Sign in to track your browsing.</p>
+      <input type="email" id="email" placeholder="Email" />
+      <input type="password" id="password" placeholder="Password" />
+      <button id="login-btn">Sign In</button>
+      <div id="error-msg"></div>
+    </div>
+
+    <!-- STATUS VIEW -->
+    <div id="status-view" style="display:none;">
+      <div class="score-badge">
+        <div class="score" id="total-score">—</div>
+        <div class="label">Total MindScore</div>
+      </div>
+
+      <div class="last-analysis" id="last-analysis-box">
+        <div class="not-analyzed">No analysis yet. Keep browsing!</div>
+      </div>
+
+      <div class="actions">
+        <a href="http://localhost:5173" target="_blank" class="btn-dashboard actions">Dashboard ↗</a>
+        <button id="logout-btn" class="btn-logout">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
